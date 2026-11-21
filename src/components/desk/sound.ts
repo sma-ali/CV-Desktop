@@ -171,11 +171,11 @@ const CUES: Record<SoundCue, (synth: Synth, strength: number) => void> = {
     tone(s, 1200 + i * 90, 0.07, 0.08, 'sine');
     tone(s, 2400 + i * 120, 0.03, 0.03, 'triangle');
   },
-  clack: (s, v) => {
-    // Deux billes d'acier qui se heurtent : un claquement bref et métallique.
-    noise(s, 0.025, 4200, 4, 0.35 * v, 'bandpass');
-    tone(s, 3100, 0.05, 0.05 * v, 'triangle');
-    tone(s, 5300, 0.03, 0.025 * v, 'sine');
+  splash: (s) => {
+    // Le café qui se répand : un clapotis grave, puis un ruissellement qui s'éteint.
+    noise(s, 0.18, 700, 1.2, 0.3, 'lowpass');
+    noise(s, 0.6, 1600, 2, 0.12, 'bandpass', 0.06);
+    tone(s, 260, 0.12, 0.04, 'sine', 0.02, 140);
   },
   hum: (s) => {
     tone(s, 220, 1.4, 0.05, 'sine', 0, 180);

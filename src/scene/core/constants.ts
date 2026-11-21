@@ -101,7 +101,7 @@ export interface ItemPose {
  * repli. Le coffret change de place en portrait (PORTRAIT_PLACES). Netherbrain
  * et Homelab prennent deux places libres : le bocal devant le
  * clavier, à droite de la lanière du badge ; la baie à l'avant gauche, entre
- * le pendule, le coffret et le livre (bodies.test.ts vérifie qu'aucun
+ * le coffret et le livre (bodies.test.ts vérifie qu'aucun
  * encombrement ne se chevauche).
  */
 export const ITEM_POSES = {

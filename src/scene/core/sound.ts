@@ -8,7 +8,7 @@
  * Les sons du prototype (Snd) : prise et repose d'un objet, papier quand on
  * le retourne, choc quand il rebondit ou en heurte un autre (strength : la
  * force, 0 à 1), départ d'un glisser, lampe et son interrupteur, petits
- * clics du décor, chocs des billes du pendule, coffret qui tremble, ronronnement de l'écran, bip du son.
+ * clics du décor, café renversé, coffret qui tremble, ronronnement de l'écran, bip du son.
  */
 export type SoundCue =
   | 'pick'
@@ -19,7 +19,7 @@ export type SoundCue =
   | 'lampOn'
   | 'switch'
   | 'tick'
-  | 'clack'
+  | 'splash'
   | 'hum'
   | 'blip';
 

@@ -1,7 +1,6 @@
 'use client';
 
 import { DeskBody } from './DeskBody';
-import { Cradle } from './Cradle';
 import { FIGURES } from './layout';
 import { DecorPiece } from './DecorPiece';
 import type { Part } from './merge';
@@ -11,12 +10,17 @@ import { MangaStack } from './MangaStack';
 import { Figure } from './Figure';
 import { Mug } from './Mug';
 import { Gamepad } from './Gamepad';
+import { Phone } from './Phone';
+import { CoffeeSpill } from './CoffeeSpill';
+import { createSpill } from './spill';
+import { useState } from 'react';
 
-// Les petites choses de la vie : pendule de Newton, bandes de boxe, plante,
+// Les petites choses de la vie : bandes de boxe, plante,
 // pile de mangas et figurines (inventés : ni titre, ni marque, ni
 // personnage réel), tasse fumante, manette. Tasse et manette glissent sur
-// le plateau (DeskBody) ; un clic les fait réagir. Chaque objet animé a son
-// fichier (le pendule : Cradle.tsx) ; les bandes, de simples pièces
+// le plateau (DeskBody) ; un clic les fait réagir. Renversée, la tasse fait
+// une flaque de café (CoffeeSpill), effacée au rangement. Chaque objet animé a son
+// fichier (la manette : Gamepad.tsx) ; les bandes, de simples pièces
 // fusionnées, restent ici.
 
 // ------------------------------------------------------------------
@@ -48,11 +52,10 @@ function wrapsParts(): Part[] {
 }
 
 export function Props() {
+  // Le café renversé, partagé par la tasse (vide) et la flaque.
+  const [spill] = useState(createSpill);
   return (
     <>
-      <DecorPiece id="cradle">
-        <Cradle />
-      </DecorPiece>
       <DecorPiece id="wraps">
         <MergedParts build={wrapsParts} />
       </DecorPiece>
@@ -71,9 +74,13 @@ export function Props() {
           <Figure spec={spec} />
         </DecorPiece>
       ))}
+      <DecorPiece id="phone">
+        <Phone />
+      </DecorPiece>
       <DeskBody id="mug">
-        <Mug />
+        <Mug spill={spill} />
       </DeskBody>
+      <CoffeeSpill spill={spill} />
       <DeskBody id="pad">
         <Gamepad />
       </DeskBody>

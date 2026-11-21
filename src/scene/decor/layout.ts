@@ -197,104 +197,23 @@ function cross([ax, ay, az]: Vec3, [bx, by, bz]: Vec3): Vec3 {
 }
 
 // ------------------------------------------------------------------
-// Le pendule de Newton (coin avant gauche)
+// Le bord gauche du cadrage (coin avant gauche)
 // ------------------------------------------------------------------
 
 /**
- * Le pendule de Newton : un socle, un cadre de quatre montants et cinq
- * billes d'acier pendues chacune par deux fils, alignées de gauche à droite
- * (vues de face, elles se balancent dans le plan de l'image).
+ * Le bord gauche du cadre en paysage (FIXED_EXTENT.edge) : l'ancienne place
+ * du pendule de Newton, retiré du bureau. Le coin reste dans le cadre pour
+ * que le cadrage ne change pas.
  */
-export const CRADLE = {
-  center: anchorPoint('cradle'),
-  /** Demi-largeur et demi-profondeur du socle. */
-  hw: 0.5,
-  hd: 0.32,
-  /** Épaisseur du socle. */
-  base: 0.06,
-  /** Hauteur des barres d'où pendent les billes. */
-  top: 0.92,
-  balls: 5,
-  radius: 0.085,
-  /** Du point d'attache au centre d'une bille. */
-  length: 0.56,
-} as const;
+const EDGE = { x: -5.62, z: 2.35, hw: 0.5, hd: 0.32, top: 0.92 } as const;
 
-/** Le centre de la i-ème bille, au repos (x seulement : elles sont alignées). */
-export function cradleBallX(i: number): number {
-  return CRADLE.center[0] + (i - (CRADLE.balls - 1) / 2) * CRADLE.radius * 2;
-}
-
-/**
- * Les points extrêmes du pendule (le bord gauche du cadrage en paysage,
- * FIXED_EXTENT.edge) : les coins du socle et le haut du cadre.
- */
-export const CRADLE_EXTENT: readonly Vec3[] = [
-  [CRADLE.center[0] - CRADLE.hw, 0, CRADLE.center[2] - CRADLE.hd],
-  [CRADLE.center[0] - CRADLE.hw, 0, CRADLE.center[2] + CRADLE.hd],
-  [CRADLE.center[0] + CRADLE.hw, 0, CRADLE.center[2] + CRADLE.hd],
-  [CRADLE.center[0] - CRADLE.hw, CRADLE.top, CRADLE.center[2] - CRADLE.hd],
-  [CRADLE.center[0] - CRADLE.hw, CRADLE.top, CRADLE.center[2] + CRADLE.hd],
+export const LEFT_EDGE_EXTENT: readonly Vec3[] = [
+  [EDGE.x - EDGE.hw, 0, EDGE.z - EDGE.hd],
+  [EDGE.x - EDGE.hw, 0, EDGE.z + EDGE.hd],
+  [EDGE.x + EDGE.hw, 0, EDGE.z + EDGE.hd],
+  [EDGE.x - EDGE.hw, EDGE.top, EDGE.z - EDGE.hd],
+  [EDGE.x - EDGE.hw, EDGE.top, EDGE.z + EDGE.hd],
 ];
-
-/**
- * Le mouvement du pendule après un clic : la bille de gauche se lève
- * (lift), puis on la lâche ; elle frappe les autres, celle de droite part,
- * revient, et ainsi de suite, de moins en moins haut.
- */
-export const CRADLE_SWING = {
-  /** Angle de départ de la bille levée (radians). */
-  amplitude: 0.75,
-  /** Durée de la levée avant le lâcher (s). */
-  lift: 0.4,
-  /** Un aller-retour complet, gauche puis droite (s). */
-  period: 1.2,
-  /** Amortissement (par seconde). */
-  decay: 0.32,
-  /** Sous cet angle, tout s'arrête. */
-  rest: 0.03,
-} as const;
-
-/** L'amplitude du balancement, s secondes après le lâcher. */
-const cradleAmplitude = (s: number) => CRADLE_SWING.amplitude * Math.exp(-CRADLE_SWING.decay * s);
-
-/**
- * L'angle du balancement (radians) : négatif, la bille de gauche est levée
- * vers la gauche ; positif, celle de droite vers la droite ; 0 au repos.
- */
-export function cradleSwing(t: number, at: number | null, reduced: boolean): number {
-  if (at === null || reduced) return 0;
-  const { amplitude, lift, period, rest } = CRADLE_SWING;
-  const s = t - at;
-  if (s <= 0) return 0;
-  if (s < lift) {
-    const k = s / lift;
-    return -amplitude * k * k * (3 - 2 * k);
-  }
-  const a = cradleAmplitude(s - lift);
-  if (a < rest) return 0;
-  return -a * Math.cos((2 * Math.PI * (s - lift)) / period);
-}
-
-/**
- * Les chocs depuis le lâcher (un par passage au point bas), et la force du
- * dernier (0 à 1) : chaque nouveau choc fait « clac ».
- */
-export function cradleHits(
-  t: number,
-  at: number | null,
-  reduced: boolean,
-): { count: number; strength: number } {
-  if (at === null || reduced) return { count: 0, strength: 0 };
-  const { amplitude, decay, lift, period, rest } = CRADLE_SWING;
-  const half = period / 2;
-  const s = t - at - lift - period / 4;
-  if (s < 0) return { count: 0, strength: 0 };
-  // Le dernier choc avant l'arrêt (amplitude encore au-dessus de rest).
-  const lastHit = Math.floor((Math.log(amplitude / rest) / decay - period / 4) / half);
-  const last = Math.min(Math.floor(s / half), lastHit);
-  return { count: last + 1, strength: cradleAmplitude(period / 4 + last * half) / amplitude };
-}
 
 // ------------------------------------------------------------------
 // La plante
@@ -406,6 +325,18 @@ export const STEAM_COUNT = 6;
  * loin derrière le livre pour que sa tranche ne le cache pas.
  */
 export const KIMONO = { position: anchorPoint('kimono'), ry: 0.1 } as const;
+
+/**
+ * Le téléphone posé à plat, écran vers le haut (« GrapheneOS » à l'écran),
+ * entre la tasse et les bandes ; le haut vers le mur.
+ */
+export const PHONE = {
+  position: anchorPoint('phone'),
+  ry: -0.32,
+  w: 0.5,
+  h: 0.06,
+  d: 1.0,
+} as const;
 
 /** Son encombrement vu de dessus (demi-largeur, demi-profondeur) et sa hauteur, nœud compris. */
 export const KIMONO_FOOTPRINT = {

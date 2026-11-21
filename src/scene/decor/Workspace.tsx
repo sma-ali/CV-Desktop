@@ -24,7 +24,7 @@ import { box, cyl, MergedParts, sph, tube } from './shared';
 
 // Le poste de travail : tapis de feutre, clavier mécanique (touches qui
 // s'enfoncent quand le code se tape à l'écran, rétroéclairage et voyants
-// qui s'allument à l'arrivée), souris, câbles.
+// qui s'allument à l'arrivée), souris sans fil, câble de l'écran.
 
 const [kx, , kz] = KEYBOARD_POSITION;
 const KEYS = keyLayout();
@@ -74,7 +74,7 @@ function cableParts(): Part[] {
 }
 
 /**
- * La souris et son câble (repère du monde) : un morceau du décor, qui se
+ * La souris sans fil (repère du monde) : un morceau du décor, qui se
  * rapproche du clavier en portrait (DecorPiece).
  */
 function mouseParts(): Part[] {
@@ -88,20 +88,12 @@ function mouseParts(): Part[] {
       scale: [0.72, 0.42, 1.05],
     },
     { geometry: box(0.03, 0.04, 0.12), color: 0x3a2a1f, position: [3.35, 0.24, -0.66] },
-    // Le câble de la souris, jusque derrière l'écran.
+    // Sans fil : le petit voyant de connexion, à l'arrière.
     {
-      geometry: tube(
-        [
-          [3.35, 0.08, -0.95],
-          [3.3, 0.03, -1.5],
-          [2.6, 0.03, -2.0],
-          [1.4, 0.03, -2.4],
-          [0.9, 0.3, -2.9],
-        ] as Vec3[],
-        0.025,
-      ),
-      color: 0xd8ccb5,
-      finish: 'satin',
+      geometry: box(0.05, 0.015, 0.03),
+      color: 0x5f8fd0,
+      finish: 'unlit',
+      position: [3.35, 0.205, -0.25],
     },
   ];
 }

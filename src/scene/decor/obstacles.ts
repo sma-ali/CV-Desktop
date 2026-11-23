@@ -9,7 +9,7 @@ import {
   MANGA_SIZE,
   MANGA_TOP,
   PLANT,
-  CRADLE,
+  PHONE,
 } from './layout';
 
 // Ce que le décor occupe sur le plateau, vu de dessus : un rectangle orienté
@@ -45,8 +45,15 @@ export const DECOR_OBSTACLES: readonly DeskObstacle[] = [
   },
   { id: 'mouse', x: 3.35, z: -0.48, ry: 0, hw: 0.24, hd: 0.34 },
   square('lamp', LAMP.base, 0.48),
-  { id: 'cradle', x: CRADLE.center[0], z: CRADLE.center[2], ry: 0, hw: CRADLE.hw, hd: CRADLE.hd },
   { id: 'wraps', x: 5.7, z: 0.75, ry: 0, hw: 0.4, hd: 0.4 },
+  {
+    id: 'phone',
+    x: PHONE.position[0],
+    z: PHONE.position[2],
+    ry: PHONE.ry,
+    hw: PHONE.w / 2,
+    hd: PHONE.d / 2,
+  },
   square('plant', PLANT.position, 0.36),
   {
     id: 'manga',
@@ -67,12 +74,12 @@ const OBSTACLE_PIECES: Readonly<Record<string, DecorPieceId | null>> = {
   kimono: 'kimono',
   mouse: 'mouse',
   lamp: 'lamp',
-  cradle: 'cradle',
   wraps: 'wraps',
   plant: 'plant',
   manga: 'manga',
   'figure-fox': 'fox',
   'figure-wanderer': 'wanderer',
+  phone: 'phone',
 };
 
 /** Le morceau du décor d'un obstacle, ou null s'il ne bouge jamais. */
@@ -121,8 +128,8 @@ const DECOR_HEIGHTS: Readonly<Record<string, number>> = {
   kimono: KIMONO_FOOTPRINT.height,
   mouse: 0.25,
   lamp: 0.3,
-  cradle: CRADLE.top,
   wraps: 0.35,
+  phone: PHONE.h,
   plant: 1.45,
   manga: MANGA_TOP + 0.55,
   'figure-fox': 0.5,

@@ -26,7 +26,7 @@ Source unique des faits : le CV d'Ali en HTML, version FR et version EN (chemins
 - Projets publics : Netherbrain et Homelab, chacun un objet du bureau avec sa fiche et son lien GitHub (vérifier que le dépôt est public avant de lier). Homelab pointe vers sa vitrine publique sma-ali/Homelab-Demo, jamais vers le dépôt Homelab.
 - Projets perso : une mini usine qui donne des signes de vie (activité, ancienneté, graphique sur 14 jours, chiffres globaux arrondis), par genres seulement, sans aucun nom de projet, de compte ni de plateforme.
 - Contact : formulaire, e-mail et LinkedIn. Pas de téléphone, pas d'âge sur le site.
-- Objets du décor : décor seulement, sans marque, jeu, anime ni pseudo réels.
+- Objets du décor : décor seulement, sans marque, jeu, anime ni pseudo réels. Seules exceptions, voulues par Ali : le fanion KC au mur et le téléphone GrapheneOS.
 
 ## Règles d'écriture
 

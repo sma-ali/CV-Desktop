@@ -119,9 +119,9 @@ const DECOR_BODY_IDS = [
   'manga',
   'fox',
   'wanderer',
-  'cradle',
   'wraps',
   'kimono',
+  'phone',
 ] as const;
 
 export type DecorBodyId = (typeof DECOR_BODY_IDS)[number];

@@ -17,6 +17,7 @@ import { DESK, DESK_PORTRAIT_Z1, DESK_THICKNESS, FLOOR_Y, WALL_Z, WIN } from '..
 import { applyRgb } from '../core/materials';
 import { usePortrait } from '../core/portrait';
 import { useSceneStoreApi } from '../core/store-context';
+import type { SceneFonts } from '../core/fonts';
 import { useCanvasTexture } from '../core/textures';
 import { WINDOW_BACKSTOP } from './layout';
 import type { Part } from './merge';
@@ -24,7 +25,7 @@ import { paintWall, paintWood } from './paint';
 import { box, MergedParts } from './shared';
 
 // La pièce : le plateau en noyer, le sol, le mur du fond percé de la fenêtre
-// (embrasure, dormant, croisillons, appui). Le ciel derrière la vitre
+// (embrasure, dormant, croisillons, appui), et le fanion KC accroché au mur. Le ciel derrière la vitre
 // appartient à la mise en scène (WINDOW_SKY, core/constants.ts) : le décor
 // met un fond sombre derrière.
 
@@ -155,6 +156,61 @@ function windowParts(): Part[] {
   ];
 }
 
+/** Le fanion KC accroché au mur, à droite de la fenêtre : taille et place. */
+const PENNANT = { width: 1.7, height: 0.85, position: [4.3, 3.0, WALL_Z + 0.07] as const };
+
+/** Le fanion bleu nuit, liseré clair, « KC » en blanc, sur fond transparent. */
+function paintPennant(ctx: CanvasRenderingContext2D, w: number, h: number, fonts: SceneFonts) {
+  const pennant = () => {
+    ctx.beginPath();
+    ctx.moveTo(w * 0.02, h * 0.04);
+    ctx.lineTo(w * 0.98, h * 0.5);
+    ctx.lineTo(w * 0.02, h * 0.96);
+    ctx.closePath();
+  };
+  pennant();
+  ctx.fillStyle = '#0c1a3d';
+  ctx.fill();
+  ctx.lineWidth = h * 0.035;
+  ctx.strokeStyle = '#5aa9e6';
+  ctx.stroke();
+  // La bande du mât, à gauche.
+  ctx.fillStyle = '#f2efe6';
+  ctx.fillRect(0, h * 0.02, w * 0.06, h * 0.96);
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `700 ${Math.round(h * 0.42)}px ${fonts.serif}`;
+  ctx.fillText('KC', w * 0.36, h * 0.52);
+}
+
+function Pennant() {
+  const texture = useCanvasTexture({ width: 512, height: 256, draw: paintPennant });
+  const geometry = useMemo(() => new PlaneGeometry(PENNANT.width, PENNANT.height), []);
+  const material = useMemo(
+    () =>
+      new MeshStandardMaterial({
+        map: texture,
+        transparent: true,
+        alphaTest: 0.5,
+        roughness: 0.85,
+      }),
+    [texture],
+  );
+  useEffect(() => () => geometry.dispose(), [geometry]);
+  useEffect(() => () => material.dispose(), [material]);
+  return (
+    <group name="decor-pennant" position={[...PENNANT.position]} rotation={[0, 0, -0.06]}>
+      <mesh geometry={geometry} material={material} receiveShadow />
+      {/* La punaise en laiton. */}
+      <mesh position={[-PENNANT.width / 2 + 0.05, PENNANT.height / 2 - 0.06, 0.02]}>
+        <sphereGeometry args={[0.04, 8, 6]} />
+        <meshStandardMaterial color={0xc9973f} metalness={0.6} roughness={0.35} />
+      </mesh>
+    </group>
+  );
+}
+
 export function Room() {
   const store = useSceneStoreApi();
   const deskZ1 = usePortrait() ? DESK_PORTRAIT_Z1 : DESK.z1;
@@ -234,6 +290,7 @@ export function Room() {
         receiveShadow
       />
       <MergedParts build={windowParts} />
+      <Pennant />
       {/* Fond sombre de secours derrière le ciel de la mise en scène. */}
       <mesh geometry={backstop} material={backstopMaterial} position={WINDOW_BACKSTOP.position} />
     </group>

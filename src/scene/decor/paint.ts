@@ -153,3 +153,43 @@ export function paintSoftDot(c: CanvasRenderingContext2D, w: number, h: number):
   c.fillStyle = g;
   c.fillRect(0, 0, w, h);
 }
+
+/**
+ * La flaque de café : une tache aux bords lobés, plus sombre au centre, avec
+ * un reflet clair. Blanc sur transparent serait trop pâle : la couleur est
+ * peinte ici.
+ */
+export function paintPuddle(c: CanvasRenderingContext2D, w: number, h: number): void {
+  const cx = w / 2;
+  const cy = h / 2;
+  const r = Math.min(w, h) * 0.34;
+  // Des lobes fixes (pas de hasard : la flaque est toujours la même).
+  const lobes = [
+    [0, 0, 1],
+    [0.55, -0.2, 0.55],
+    [-0.5, 0.3, 0.5],
+    [0.15, 0.6, 0.45],
+    [-0.2, -0.62, 0.4],
+    [0.85, 0.35, 0.28],
+  ] as const;
+  c.fillStyle = 'rgba(52, 28, 14, 0.92)';
+  for (const [dx, dy, k] of lobes) {
+    c.beginPath();
+    c.ellipse(cx + dx * r, cy + dy * r, r * k, r * k * 0.86, dx, 0, Math.PI * 2);
+    c.fill();
+  }
+  const shine = c.createRadialGradient(
+    cx - r * 0.3,
+    cy - r * 0.3,
+    0,
+    cx - r * 0.3,
+    cy - r * 0.3,
+    r * 0.6,
+  );
+  shine.addColorStop(0, 'rgba(160, 110, 70, 0.45)');
+  shine.addColorStop(1, 'rgba(160, 110, 70, 0)');
+  c.globalCompositeOperation = 'source-atop';
+  c.fillStyle = shine;
+  c.fillRect(0, 0, w, h);
+  c.globalCompositeOperation = 'source-over';
+}

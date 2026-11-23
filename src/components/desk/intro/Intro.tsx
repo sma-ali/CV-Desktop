@@ -13,12 +13,12 @@ const DRAW_AFTER_DONE_MS = 2000;
 
 const noop = () => undefined;
 
-// L'écran de chargement : Ali derrière son ordinateur, qui
-// tape (introArt.ts). La barre sous l'ordinateur suit le chargement réel
+// L'écran de chargement : un ordinateur qui se tape tout seul, sans
+// personne devant (introArt.ts). La barre sous l'ordinateur suit le chargement réel
 // (store.load, core/loading.ts), lissée à l'œil ; aria-valuenow garde la
 // valeur exacte. Rendu par le serveur dès le premier octet (la première
 // image du dessin est dans le HTML), il cache tout le bureau tant que la
-// scène se prépare. Quand elle est prête, ses verres s'allument, « ting ! »,
+// scène se prépare. Quand elle est prête, l'écran devient blanc, « ting ! »,
 // puis l'écran s'efface en fondu et l'arrivée commence (ClockDriver attend
 // le « ting » avant de lancer l'horloge). Mouvement réduit : un dessin
 // immobile dont seule la barre avance, et un simple fondu. Sans JavaScript,

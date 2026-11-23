@@ -117,8 +117,8 @@ describe('les corps du plateau', () => {
       'manga',
       'fox',
       'wanderer',
-      'cradle',
       'wraps',
+      'phone',
     ]);
   });
 
@@ -131,10 +131,10 @@ describe('les corps du plateau', () => {
     expect(desk.chest).toMatchObject(homePose('chest', true));
     expect(desk.book.x).toBe(1);
     expect(movedPlaces(desk)).toEqual({ book: { x: 1, z: desk.book.z, ry: desk.book.ry } });
-    expect(desk.cradle.hidden).toBe(true);
+    expect(desk.wraps.hidden).toBe(true);
     resetDeskBodies(desk, false);
     expect(desk.book).toMatchObject({ ...homePose('book', false), moved: false, fallen: false });
-    expect(desk.cradle.hidden).toBe(false);
+    expect(desk.wraps.hidden).toBe(false);
     expect(movedPlaces(desk)).toEqual({});
   });
 

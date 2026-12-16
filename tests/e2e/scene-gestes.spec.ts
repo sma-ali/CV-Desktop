@@ -344,8 +344,9 @@ test.describe('les gestes', () => {
   test('coupent la visite automatique', async ({ page, isMobile }) => {
     // En portrait, on attend la pause qui suit le livre : plus long au doigt.
     test.setTimeout(isMobile ? 150_000 : 90_000);
-    // Avant la visite (AUTO_START = 12.6 s), on repère les corps sous leur étiquette.
-    await page.goto('/fr?t=10000&heure=14');
+    // Bureau posé (SETTLE = 4.6 s) mais avant la visite (AUTO_START = 6.8 s) :
+    // on repère les corps sous leur étiquette.
+    await page.goto('/fr?t=5000&heure=14');
     await waitForScene(page);
     const candidates = ['card', 'laptop', 'chest', 'netherbrain', 'homelab'] as const;
     const points = new Map<string, Point>();

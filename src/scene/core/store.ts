@@ -415,7 +415,7 @@ export function createSceneStore(
       if (source !== 'auto') get().markUser();
       const same = get().presented === item;
       if (!same) {
-        sound.play(item === 'monitor' ? 'hum' : 'pick');
+        sound.play('pick');
         resetSpin(get().heldSpin);
       }
       set({
@@ -536,7 +536,6 @@ export function createSceneStore(
     toggleLamp() {
       const { lamp, clock } = get();
       sound.play('switch');
-      if (!lamp.on) sound.play('lampOn');
       set({ lamp: lamp.on ? { ...lamp, on: false } : { on: true, switchedAt: clock.t } });
     },
 

@@ -1,27 +1,18 @@
 // Le son du bureau, vu par ceux qui le déclenchent. Les gestes, les
-// objets et le store appellent play(cue) sans rien savoir de la synthèse :
-// tant que le son est coupé, play ne fait rien. La synthèse WebAudio vit
-// dans src/components/desk/sound.ts ; la page l'ouvre par défaut (DeskShell),
-// et elle ne sonne qu'après le premier geste du visiteur. Aucun fichier audio.
+// objets et le store appellent play(cue) sans rien savoir des fichiers :
+// tant que le son est coupé, play ne fait rien. Le lecteur WebAudio vit dans
+// src/components/desk/sound.ts (de vraies prises CC0, soundBank.ts) ; la page
+// l'ouvre par défaut (DeskShell), et il ne sonne qu'après le premier geste du
+// visiteur.
 
 /**
- * Les sons du prototype (Snd) : prise et repose d'un objet, papier quand on
- * le retourne, choc quand il rebondit ou en heurte un autre (strength : la
- * force, 0 à 1), départ d'un glisser, lampe et son interrupteur, petits
- * clics du décor, café renversé, coffret qui tremble, ronronnement de l'écran, bip du son.
+ * Les sons du bureau : prise et repose d'un objet, page qu'on tourne quand
+ * on le retourne, choc quand il rebondit ou en heurte un autre (strength :
+ * la force, 0 à 1), départ d'un glisser, interrupteur de la lampe, petits
+ * clics du décor, café renversé.
  */
 export type SoundCue =
-  | 'pick'
-  | 'putBack'
-  | 'flip'
-  | 'thud'
-  | 'slide'
-  | 'lampOn'
-  | 'switch'
-  | 'tick'
-  | 'splash'
-  | 'hum'
-  | 'blip';
+  'pick' | 'putBack' | 'flip' | 'thud' | 'slide' | 'switch' | 'tick' | 'splash';
 
 export interface SoundPlayer {
   /** Le son est-il ouvert ? */

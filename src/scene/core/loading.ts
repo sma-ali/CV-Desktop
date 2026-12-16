@@ -1,8 +1,8 @@
 import { clamp } from './math';
 
 // L'avancement du chargement de la scène, montré par l'écran de
-// chargement : la barre façon jeu vidéo sous le nom, son pourcentage et
-// l'étape en cours. Des étapes
+// chargement : le terminal qui écrit au rythme du chargement, et l'étape
+// en cours pour les lecteurs d'écran. Des étapes
 // réelles, chacune de 0 à 1, écrites dans le store (setLoad) :
 //
 // - code : le fichier JavaScript de la scène (DeskShell, à l'arrivée du module) ;
@@ -85,18 +85,19 @@ export function currentLoadStep(load: LoadProgress, ready: boolean): LoadStep | 
 }
 
 /**
- * Le « ting » de l'écran de chargement (Intro.tsx) : quand la scène est
- * prête, les verres d'Ali s'allument, puis l'écran s'efface en fondu
- * (Intro.module.css attend autant). L'horloge de l'arrivée attend la fin
- * du « ting » pour que les objets ne tombent pas derrière l'écran noir.
+ * La fin de l'écran de chargement (Intro.tsx) : quand la scène est prête,
+ * le terminal finit d'écrire, affiche « ready », puis s'efface en fondu sur
+ * l'écran du bureau (Intro.module.css attend autant). L'horloge de l'arrivée
+ * attend ce temps pour que la caméra ne sorte pas de l'écran derrière le
+ * terminal.
  */
-export const TING_MS = 900;
+export const READY_MS = 900;
 
 /**
- * Ce que l'horloge attend avant de partir (ms) : le « ting », sauf si
+ * Ce que l'horloge attend avant de partir (ms) : la fin du terminal, sauf si
  * l'arrivée est sautée (?t=…), l'horloge gelée (?fige) ou le mouvement
- * réduit (pas de « ting », un simple fondu).
+ * réduit (un simple fondu).
  */
 export function clockHold(startAt: number, frozen: boolean, reducedMotion: boolean): number {
-  return startAt > 0 || frozen || reducedMotion ? 0 : TING_MS;
+  return startAt > 0 || frozen || reducedMotion ? 0 : READY_MS;
 }

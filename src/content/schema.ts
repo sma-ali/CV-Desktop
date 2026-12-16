@@ -156,6 +156,8 @@ const deskSchema = z.strictObject({
     /** L'étape en cours sous la barre de chargement (core/loading.ts : LOAD_STEPS), puis « prêt ». */
     steps: z.strictObject({ code: text, assets: text, shaders: text, frame: text }),
     done: text,
+    /** La dernière ligne du terminal de chargement, après « ready ». */
+    ready: text,
   }),
 });
 

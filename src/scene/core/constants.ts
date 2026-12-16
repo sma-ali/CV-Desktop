@@ -268,10 +268,10 @@ export const deskBounds = (portrait: boolean): DeskBounds => (portrait ? BOUNDS_
 // ------------------------------------------------------------------
 
 /** Fin de la séquence d'arrivée (secondes). */
-export const SETTLE = 10.4;
+export const SETTLE = 4.6;
 
 /** Début de la visite automatique (secondes). */
-export const AUTO_START = 12.6;
+export const AUTO_START = 6.8;
 
 /** Secondes sans action du visiteur avant la reprise du mode auto. */
 export const IDLE_DELAY = 12;
@@ -304,79 +304,68 @@ export const AUTO_TIMING = {
 } as const;
 
 /**
- * Les temps de l'arrivée (secondes depuis l'ouverture de la page). Les
- * niveaux qui en dérivent sont calculés dans arrival.ts.
+ * Les temps de l'arrivée (secondes depuis la fin de l'écran de chargement).
+ * Le bureau est déjà rangé et éclairé : la caméra part collée à l'écran de
+ * l'ordinateur, là où le terminal du chargement vient de s'effacer, recule,
+ * puis monte jusqu'à la vue de repos. Les niveaux qui en dérivent sont
+ * calculés dans arrival.ts.
  */
 export const ARRIVAL = {
   /**
-   * Le clic de l'interrupteur, puis la lampe qui s'allume : en dernier, une
-   * fois tous les objets tombés à leur place (DROP, core/drop.ts).
+   * La lampe est déjà allumée avant le départ : ni son scintillement
+   * d'allumage ni son éclat (arrival.ts) ne se voient pendant le fondu du
+   * terminal.
    */
-  lampOn: 3.1,
-  /** La montée de la caméra, pendant la chute des objets. */
-  cameraStart: 0.2,
-  cameraEnd: 9.7,
+  lampOn: -3,
+  /** La caméra sort de l'écran (gros plan sur la dalle, puis plus rien). */
+  exitStart: 0.1,
+  exitEnd: 2.9,
+  /** La montée de la caméra jusqu'à la vue de repos, pendant la sortie de l'écran. */
+  cameraStart: 0,
+  cameraEnd: 3.2,
   /** Le carton « Bienvenue chez Ali ». */
-  cartonIn: 3.4,
-  cartonOut: 6.6,
-  /** L'écran se réveille. */
-  screenOn: 3.75,
-  screenFull: 4.3,
-  /** La LED du clavier. */
-  keyboardLedOn: 3.9,
-  keyboardLedFull: 4.25,
-  /** Le code se tape à l'écran, en caractères par seconde. */
-  typingStart: 4.3,
+  cartonIn: 1.1,
+  cartonOut: 2.9,
+  /** L'écran et la LED du clavier sont allumés avant le départ. */
+  screenOn: -1,
+  screenFull: -0.9,
+  keyboardLedOn: -1,
+  keyboardLedFull: -0.9,
+  /** Le code se tape à l'écran, en caractères par seconde, quand le terminal s'efface. */
+  typingStart: 0.5,
   typingRate: 150,
   /** La ligne finale, tapée puis effacée en boucle. */
-  extraLineStart: 9.6,
+  extraLineStart: 4.2,
   extraLineLoop: 16,
   /** Les LED du pavé de boutons, une à une. */
-  deckLedsStart: 4.7,
+  deckLedsStart: 0.6,
   deckLedsStep: 0.085,
   /** La caméra posée sur l'écran. */
-  webcamLed: 5.7,
+  webcamLed: 0.9,
   /** Le panneau de lumière. */
-  panelOn: 6.0,
-  panelFull: 6.25,
+  panelOn: 1.0,
+  panelFull: 1.25,
   /** L'anneau du micro. */
-  micRing: 6.4,
+  micRing: 1.3,
   /** La LED du casque. */
-  headsetLed: 6.55,
+  headsetLed: 1.4,
   /** L'usine se met en marche. */
-  chestLed: 6.75,
+  chestLed: 1.5,
   /** La LED de la manette. */
-  padLed: 6.9,
-  /** La lumière de la fenêtre arrive. */
-  windowStart: 6.3,
-  windowEnd: 9.2,
-  /** La lumière d'ambiance monte depuis la pénombre de la chute. */
-  ambientStart: 0,
-  ambientEnd: 9.2,
+  padLed: 1.6,
+  /** La lumière de la fenêtre et l'ambiance sont là avant le départ. */
+  windowStart: -1,
+  windowEnd: -0.9,
+  ambientStart: -1,
+  ambientEnd: -0.9,
   /** L'identité (haut de page), puis les puces du CV (bas de page) reviennent. */
-  brandIn: 8.0,
-  chipsIn: 8.6,
+  brandIn: 3.1,
+  chipsIn: 3.4,
   /** Les étiquettes des objets apparaissent. */
-  tagsIn: 9.0,
+  tagsIn: 3.7,
   /** Le léger mouvement de caméra qui suit le pointeur. */
-  parallaxStart: 9.6,
-  parallaxEnd: 11,
-} as const;
-
-/**
- * La chute de l'arrivée (core/drop.ts) : le premier objet part à start, les
- * suivants toutes les step secondes ; chacun tombe de height en fall
- * secondes, penché de tilt radians, puis rebondit de rebound en bounce
- * secondes. La lampe, dernière de la liste, se pose juste avant lampOn.
- */
-export const DROP = {
-  start: 0.3,
-  step: 0.11,
-  fall: 0.45,
-  height: 2.2,
-  tilt: 0.35,
-  bounce: 0.18,
-  rebound: 0.07,
+  parallaxStart: 3.3,
+  parallaxEnd: 4.6,
 } as const;
 
 /**

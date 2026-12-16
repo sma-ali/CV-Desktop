@@ -96,7 +96,7 @@ export function bloomStrength(lamp: number, flash: number, window: number): numb
   return 0.55 + lamp * (1 - window) * 0.35 + flash * 0.35;
 }
 
-/** Le niveau de l'image pendant la chute, avant la lampe. */
+/** Le niveau de l'image quand ni la lampe ni la fenêtre n'éclairent. */
 const NIGHT_FADE = 0.62;
 
 /**
@@ -105,7 +105,7 @@ const NIGHT_FADE = 0.62;
  */
 export function fadeLevel(t: number, lamp: number, window: number, reduced: boolean): number {
   if (reduced) return 1;
-  // Avant la lampe, une pénombre où l'on voit tomber les objets (core/drop.ts).
+  // Sans lampe ni fenêtre (lampe éteinte la nuit), une pénombre.
   const lit = clamp(lamp * 1.4 + window, 0, 1);
   const dusk = smooth(seg(t, 0.05, 0.6));
   return lit * 0.9 + 0.1 * dusk + NIGHT_FADE * dusk * (1 - lit);

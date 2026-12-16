@@ -271,6 +271,7 @@ export const fr = {
         frame: 'Dernière touche',
       },
       done: 'Prêt',
+      ready: 'ouverture du bureau',
     },
   },
   scene: sceneFr,

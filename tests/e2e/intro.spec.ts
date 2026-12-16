@@ -1,7 +1,7 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
 
 // L'écran de chargement (étape 6) : rendu par le serveur, il cache le bureau
-// tant que la scène se prépare, son filament avance au rythme du chargement
+// tant que la scène se prépare, son terminal écrit au rythme du chargement
 // réel (aria-valuenow de la barre de progression), puis il s'efface. Si la
 // scène tarde trop, la version express prend sa place ; si JavaScript ne
 // démarre jamais, il s'efface de lui-même.

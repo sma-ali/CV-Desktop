@@ -7,7 +7,7 @@ import {
   screenLevel,
   windowLevel,
 } from '../core/arrival';
-import { ARRIVAL, legacyPointIntensity, MOODS, POINT_DECAY, SETTLE } from '../core/constants';
+import { legacyPointIntensity, MOODS, POINT_DECAY, SETTLE } from '../core/constants';
 import { MOOD_IDS, type MoodId } from '../core/ids';
 import { moodOfHour } from '../core/mood';
 import {
@@ -45,43 +45,24 @@ function levels(t: number, mood: MoodId, reduced = false) {
 }
 
 describe('la séquence d’arrivée', () => {
-  it('commence dans le noir, puis une pénombre pendant la chute des objets', () => {
-    expect(levels(0, 'afternoon').fade).toBeLessThan(0.05);
-    expect(levels(0, 'afternoon').hemi).toBeLessThan(levels(SETTLE, 'afternoon').hemi * 0.05);
-    const dusk = levels(ARRIVAL.lampOn - 0.1, 'afternoon');
-    expect(dusk.fade).toBeGreaterThan(0.3);
-    expect(dusk.hemi).toBeGreaterThan(levels(SETTLE, 'afternoon').hemi * 0.1);
-    expect(dusk.hemi).toBeLessThan(levels(SETTLE, 'afternoon').hemi * 0.6);
-    const start = levels(0.5, 'afternoon');
-    expect(start.spot).toBe(0);
-    expect(start.sun).toBe(0);
-    expect(start.cone).toBe(0);
-    expect(start.screen).toBe(0);
-    expect(start.led).toBe(0);
+  it('trouve la pièce déjà éclairée : lampe, écran, clavier et fenêtre', () => {
+    const start = levels(0, 'afternoon');
+    const settled = levels(SETTLE, 'afternoon');
+    expect(start.fade).toBeGreaterThan(0.85);
+    expect(start.spot).toBeGreaterThan(0);
+    expect(start.cone).toBeGreaterThan(0);
+    expect(start.hemi).toBeCloseTo(settled.hemi, 3);
+    expect(start.screen).toBe(1);
+    expect(start.led).toBe(1);
+    expect(start.sun).toBeGreaterThan(0);
   });
 
-  it('allume la lampe avec un vacillement, puis un éclat qui retombe', () => {
-    const on = ARRIVAL.lampOn;
-    const flicker = [0.03, 0.1, 0.16].map((s) => levels(on + s, 'afternoon').spot);
+  it('rallume la lampe avec un vacillement, puis un éclat qui retombe', () => {
+    const on = 6;
+    const flicker = [0.03, 0.1, 0.16].map((s) => lampLevel(on + s, on));
     expect(flicker[1]).toBeLessThan(flicker[0]!);
     expect(flicker[2]).toBeGreaterThan(flicker[1]!);
-    expect(lampLevel(on + 0.24)).toBeLessThan(lampLevel(on + 0.16));
-    const boom = levels(on + 0.4, 'afternoon');
-    const later = levels(on + 3, 'afternoon');
-    expect(boom.bloom).toBeGreaterThan(later.bloom);
-    expect(boom.fade).toBeGreaterThan(0.9);
-  });
-
-  it('réveille l’écran et la LED du clavier, puis la fenêtre', () => {
-    expect(levels(ARRIVAL.screenFull + 0.01, 'afternoon').screen).toBe(1);
-    expect(levels(ARRIVAL.keyboardLedFull, 'afternoon').led).toBe(1);
-    expect(levels(ARRIVAL.windowStart, 'afternoon').sun).toBe(0);
-    expect(levels(ARRIVAL.windowEnd, 'afternoon').sun).toBeGreaterThan(0);
-  });
-
-  it('pousse la lampe tant que la fenêtre n’éclaire pas, puis la calme', () => {
-    expect(levels(4, 'afternoon').spot).toBeGreaterThan(levels(SETTLE, 'afternoon').spot);
-    expect(levels(4, 'afternoon').cone).toBeGreaterThan(levels(SETTLE, 'afternoon').cone);
+    expect(lampLevel(on + 0.24, on)).toBeLessThan(lampLevel(on + 0.16, on));
   });
 
   it('est posée à SETTLE : plus rien ne monte', () => {

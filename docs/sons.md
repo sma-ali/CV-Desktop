@@ -1,0 +1,15 @@
+# Les sons du bureau
+
+De vraies prises de son, toutes en **CC0** (domaine public : usage commercial libre, sans attribution obligatoire). Elles viennent des packs de [Kenney](https://kenney.nl), téléchargés le 16/12/2026 ; la licence est lue dans le `License.txt` de chaque pack (« Creative Commons Zero, CC0 »). Converties en MP3 mono 96 kb/s, crête ramenée à -3 dB, dans `public/sons`. Le choix des variantes et leur volume sont dans `src/components/desk/soundBank.ts`.
+
+Seule exception : le **café renversé** (`splash-1..2`), qu'aucun pack n'avait. Il est généré par l'API d'effets sonores d'ElevenLabs (16/12/2026, compte payant Creator, qui autorise l'usage commercial), avec la consigne « A ceramic coffee mug tips over on a wooden desk and the coffee splashes and spills out, short, close-up, dry room, no music », 1,5 s, puis ramené en mono avec un fondu de 0,3 s.
+
+| Geste                       | Fichiers                                                 | Source (pack Kenney, fichier d'origine)                                                                                                          |
+| --------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Prendre un objet            | `pick-1..2`                                              | [RPG Audio](https://kenney.nl/assets/rpg-audio) : `handleSmallLeather`, `handleSmallLeather2`                                                    |
+| Le reposer                  | `putback-1..3`                                           | RPG Audio : `bookPlace1..3`                                                                                                                      |
+| Le retourner                | `flip-1..3`                                              | RPG Audio : `bookFlip1..3`                                                                                                                       |
+| Glisser                     | `slide-1..4`                                             | [Casino Audio](https://kenney.nl/assets/casino-audio) : `card-slide-1..4`                                                                        |
+| Interrupteur de la lampe    | `switch-1..2`                                            | [Interface Sounds](https://kenney.nl/assets/interface-sounds) : `switch_001`, `switch_002`                                                       |
+| Petits clics du décor       | `tick-1..2`                                              | Interface Sounds : `tick_001`, `tick_002`                                                                                                        |
+| Chocs (léger, moyen, lourd) | `thud-light-1..3`, `thud-medium-1..3`, `thud-heavy-1..2` | [Impact Sounds](https://kenney.nl/assets/impact-sounds) : `impactWood_light_000..002`, `impactWood_medium_000..002`, `impactWood_heavy_000..001` |

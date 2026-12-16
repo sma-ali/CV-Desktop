@@ -5,8 +5,8 @@ import type { BodyId } from '../core/ids';
 import type { SceneStore } from '../core/store';
 import { gestureHub } from './hub';
 
-/** Avant cet instant de l'arrivée, ni clic ni glisser : on ne prend pas un objet qui tombe encore. */
-export const GESTURES_AFTER = ARRIVAL.lampOn + 0.25;
+/** Avant cet instant de l'arrivée, ni clic ni glisser : la caméra sort encore de l'écran. */
+export const GESTURES_AFTER = ARRIVAL.exitEnd;
 
 /** L'objet qui porte le gestionnaire est-il le plus proche sous le pointeur ? */
 function isNearest(event: ThreeEvent<PointerEvent>): boolean {

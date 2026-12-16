@@ -268,6 +268,7 @@ export const en = {
         frame: 'Final touch',
       },
       done: 'Ready',
+      ready: 'opening the desk',
     },
   },
   scene: sceneEn,

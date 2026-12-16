@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { SETTLE } from './constants';
+import { ARRIVAL, SETTLE } from './constants';
+import { BODY_IDS } from './ids';
 import { parseTestParams } from './params';
 import { sampleLifeSigns } from '@/lib/life-signs/sample';
-import { homePlace, homePose } from './bodies';
+import { homePlace } from './bodies';
 import { createSilentSound } from './sound';
-import { DROP } from './constants';
-import { dropStart, DROP_END, DROP_ORDER } from './drop';
 import { updateFrame } from './frame';
 import { createSceneStore, REDUCED_START, settingsFromParams } from './store';
 
@@ -36,12 +35,12 @@ describe('les réglages', () => {
 });
 
 describe('le store de la scène', () => {
-  it('démarre dans le noir, sans objet présenté', () => {
+  it('démarre collé à l’écran, sans objet présenté', () => {
     const state = started().getState();
     expect(state).toMatchObject({
       initialized: true,
       ready: false,
-      phase: 'dark',
+      phase: 'screen',
       presented: null,
       autoOn: false,
     });
@@ -51,12 +50,12 @@ describe('le store de la scène', () => {
     const store = started();
     let changes = 0;
     store.subscribe(() => (changes += 1));
-    store.getState().syncArrival(0.5);
+    store.getState().syncArrival(0.05);
     expect(changes).toBe(0);
-    store.getState().syncArrival(4);
-    expect(store.getState().phase).toBe('screen');
+    store.getState().syncArrival(2);
+    expect(store.getState().phase).toBe('rising');
     expect(store.getState().hud.carton).toBe(true);
-    store.getState().syncArrival(4.1);
+    store.getState().syncArrival(2.1);
     expect(changes).toBe(1);
   });
 
@@ -98,7 +97,7 @@ describe('le store de la scène', () => {
     store.getState().present('book', 'click');
     store.getState().replay(500);
     const state = store.getState();
-    expect(state).toMatchObject({ phase: 'dark', presented: null, replays: 1 });
+    expect(state).toMatchObject({ phase: 'screen', presented: null, replays: 1 });
     expect(state.clock.frozen).toBe(false);
     state.clock.tick(502);
     expect(state.clock.t).toBe(2);
@@ -220,34 +219,28 @@ describe('les gestes dans le store', () => {
     expect(state.desk.chest).toMatchObject(homePlace('chest', true));
   });
 
-  it('fait tomber les objets un à un pendant l’arrivée, puis les laisse à leur place', () => {
+  it('arrive sur un bureau déjà rangé, la caméra collée à l’écran', () => {
     const store = started('?t=0&fige');
     const state = store.getState();
     const at = (t: number) => {
       state.clock.restart(0, t);
       updateFrame(state, false);
     };
-    at(dropStart(0) - 0.01);
-    expect(state.desk.book.waiting).toBe(true);
-    at(dropStart(0) + DROP.fall / 2);
-    expect(state.desk.book.waiting).toBe(false);
-    expect(state.desk.book.y).toBeGreaterThan(homePose('book', false).y + 0.5);
-    expect(state.desk.lamp.waiting).toBe(true);
-    expect(state.desk.headset.waiting).toBe(false);
-    at(DROP_END);
-    for (const id of DROP_ORDER) {
-      expect(state.desk[id].waiting, id).toBe(false);
-      expect(state.desk[id], id).toMatchObject(homePlace(id, false));
-    }
+    at(0);
+    for (const id of BODY_IDS) expect(state.desk[id], id).toMatchObject(homePlace(id, false));
+    expect(state.frame.screenExit).toBe(1);
+    expect(state.frame.lamp).toBeGreaterThan(0);
+    at(ARRIVAL.exitEnd);
+    expect(state.frame.screenExit).toBe(0);
   });
 
-  it('ne fait rien tomber en mouvement réduit', () => {
+  it('ne colle pas la caméra à l’écran en mouvement réduit', () => {
     const store = started('?fige', true);
     const state = store.getState();
-    state.clock.restart(0, dropStart(0) + 0.1);
+    state.clock.restart(0, 0);
     updateFrame(state, false);
-    expect(state.desk.book.waiting).toBe(false);
-    expect(state.desk.book).toMatchObject(homePlace('book', false));
+    expect(state.frame.screenExit).toBe(0);
+    expect(state.frame.camera).toBe(1);
   });
 
   it('reste muet tant que le son n’est pas ouvert, puis joue chaque geste', () => {

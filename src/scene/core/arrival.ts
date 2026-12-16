@@ -6,15 +6,17 @@ import { ease, seg, smooth } from './math';
 // dans frame, voir store.ts), pour que la lampe, l'écran et la fenêtre restent
 // synchrones.
 
-/** Les grandes étapes de l'arrivée, exposées au HUD et aux tests. */
-export type ArrivalPhase = 'dark' | 'lamp' | 'screen' | 'window' | 'settled';
+/**
+ * Les grandes étapes de l'arrivée, exposées au HUD et aux tests : la caméra
+ * collée à l'écran (screen), sa sortie et sa montée (rising), puis le bureau
+ * posé (settled).
+ */
+export type ArrivalPhase = 'screen' | 'rising' | 'settled';
 
 export function arrivalPhase(t: number): ArrivalPhase {
   if (t >= SETTLE) return 'settled';
-  if (t >= ARRIVAL.windowStart) return 'window';
-  if (t >= ARRIVAL.screenOn) return 'screen';
-  if (t >= ARRIVAL.lampOn) return 'lamp';
-  return 'dark';
+  if (t >= ARRIVAL.exitStart) return 'rising';
+  return 'screen';
 }
 
 /**
@@ -101,16 +103,17 @@ export function windowLevel(t: number): number {
   return smooth(seg(t, ARRIVAL.windowStart, ARRIVAL.windowEnd));
 }
 
-/** La lumière d'ambiance pendant la chute des objets, avant la lampe (0 à 1). */
-const DUSK_AMBIENT = 0.4;
+/** La lumière d'ambiance (hémisphère), de 0 à 1. */
+export function ambientLevel(t: number): number {
+  return smooth(seg(t, ARRIVAL.ambientStart, ARRIVAL.ambientEnd));
+}
 
 /**
- * La lumière d'ambiance (hémisphère), de 0 à 1 : une pénombre dès le début,
- * où l'on voit tomber les objets, puis la montée jusqu'au jour.
+ * La caméra collée à l'écran de l'ordinateur (1), où l'arrivée commence,
+ * jusqu'à ce qu'elle en soit sortie (0). CameraRig la mélange à la montée.
  */
-export function ambientLevel(t: number): number {
-  const dusk = DUSK_AMBIENT * smooth(seg(t, 0.05, 0.6));
-  return Math.max(dusk, smooth(seg(t, ARRIVAL.ambientStart, ARRIVAL.ambientEnd)));
+export function screenExitLevel(t: number): number {
+  return 1 - seg(t, ARRIVAL.exitStart, ARRIVAL.exitEnd);
 }
 
 /** Avancement de la montée de caméra (0 à 1). */

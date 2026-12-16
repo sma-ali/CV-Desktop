@@ -12,7 +12,6 @@ const upright = (x = 4.55, z = -0.62): MugPose => ({
   qz: 0,
   qw: 1,
   moved: false,
-  waiting: false,
   hidden: false,
 });
 
@@ -34,13 +33,12 @@ describe('le café renversé', () => {
     expect(az).toBeCloseTo(0);
   });
 
-  it('ne coule pas tant que la tasse tient debout ou attend sa chute', () => {
+  it('ne coule pas tant que la tasse tient debout', () => {
     const spill = createSpill();
     updateSpill(spill, upright(), 12, DESK);
     // Penchée de 30° seulement : rien ne coule.
     const tilt = Math.sin(Math.PI / 12);
     updateSpill(spill, { ...upright(), qz: tilt, qw: Math.cos(Math.PI / 12) }, 12, DESK);
-    updateSpill(spill, { ...tippedTowardX(), waiting: true }, 12, DESK);
     expect(spill.spilled).toBe(false);
   });
 

@@ -387,6 +387,32 @@ export function screenFocusPose(portrait: boolean, out: CameraPose = createPose(
   return out;
 }
 
+/** La part de la dalle que montre le plein écran de l'arrivée (le bord de l'écran reste hors champ). */
+const SCREEN_FILL = 0.9;
+
+/**
+ * Le plein écran du début de l'arrivée : la caméra face à la dalle, au
+ * centre, assez près pour que la dalle remplisse toute la fenêtre (champ
+ * vertical fov en degrés, rapport largeur / hauteur aspect). C'est là que
+ * le terminal du chargement s'efface.
+ */
+export function screenFillPose(
+  aspect: number,
+  fov: number,
+  out: CameraPose = createPose(),
+): CameraPose {
+  const { width, height } = MONITOR.screen;
+  const half = Math.tan((fov * Math.PI) / 360);
+  const visible = Math.min(height, width / Math.max(aspect, 1e-3)) * SCREEN_FILL;
+  const dist = visible / 2 / half;
+  const [cx, cy, cz] = SCREEN_CENTER;
+  const [nx, ny, nz] = SCREEN_NORMAL;
+  out.target.set(cx, cy, cz);
+  out.position.set(cx + nx * dist, cy + ny * dist, cz + nz * dist);
+  out.fov = fov;
+  return out;
+}
+
 /** Mélange une pose vers une autre (k de 0 à 1, adouci), sans toucher au champ. */
 export function blendPose(out: CameraPose, to: CameraPose, k: number): CameraPose {
   const e = ease(k);

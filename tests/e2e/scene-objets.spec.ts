@@ -44,7 +44,8 @@ test.describe('les objets du CV', () => {
   });
 
   test('cachent les étiquettes pendant l’arrivée', async ({ page }) => {
-    await page.goto('/fr?t=4000&fige&auto=0&heure=14');
+    // Pendant la montée de la caméra, avant tagsIn (3.7 s).
+    await page.goto('/fr?t=2000&fige&auto=0&heure=14');
     await waitForScene(page);
     await expect(tag(page, 'book')).toHaveAttribute('data-shown', 'false');
   });

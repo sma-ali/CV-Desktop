@@ -91,7 +91,8 @@ test.describe('l’écran', () => {
 
 test.describe('la visite automatique', () => {
   test('s’arrête à une touche du clavier et repose son objet', async ({ page }) => {
-    await page.goto('/fr?t=12000&heure=14');
+    // Juste avant la visite (AUTO_START = 6.8 s), pour la voir commencer par le livre.
+    await page.goto('/fr?t=5000&heure=14');
     await waitForScene(page);
     await expect(hud(page)).toHaveAttribute('data-auto', 'true', { timeout: 30_000 });
     await expect(hud(page)).toHaveAttribute('data-presented', 'book', { timeout: 30_000 });

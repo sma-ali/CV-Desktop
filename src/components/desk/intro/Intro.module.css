@@ -8,8 +8,8 @@
   position: fixed;
   inset: 0;
   z-index: 20;
-  background: #1a1512;
-  color: #e8d7b8;
+  background: #1d1f23;
+  color: #d4d7dd;
   /* La police de l'éditeur de l'écran 3D (core/fonts.ts), pas la police
      pixel du bureau : le terminal se fond dans la dalle. */
   font-family: var(--font-plex-mono), ui-monospace, Menlo, Consolas, monospace;
@@ -59,17 +59,17 @@
 }
 
 .prompt {
-  color: #f2a94e;
+  color: #7aa2f7;
 }
 
 .ok {
-  color: #b4c98f;
+  color: #9ece6a;
 }
 
 .badge {
   padding: 0 0.4em;
-  color: #1a1512;
-  background: #f2a94e;
+  color: #1d1f23;
+  background: #7aa2f7;
 }
 
 .cursor {
@@ -77,7 +77,7 @@
   width: 0.6em;
   height: 1.15em;
   vertical-align: text-bottom;
-  background: #e8d7b8;
+  background: #d4d7dd;
 }
 
 /* Mouvement réduit : pas de frappe (Intro.tsx), et l'écran part en simple fondu. */

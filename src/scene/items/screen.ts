@@ -11,14 +11,14 @@ export const SCREEN_TEXTURE = { width: 2048, height: 1152 } as const;
 
 /** Couleurs de la coloration syntaxique. */
 const SYNTAX = {
-  comment: '#8a7a66',
-  string: '#b4c98f',
-  number: '#f0956f',
-  keyword: '#f2a94e',
-  call: '#7fc4bb',
-  key: '#e8d7b8',
-  name: '#f3e9d4',
-  punctuation: '#bba98e',
+  comment: '#6b717c',
+  string: '#9ece6a',
+  number: '#ff9e64',
+  keyword: '#7aa2f7',
+  call: '#7dcfff',
+  key: '#d4d7dd',
+  name: '#e6e8ec',
+  punctuation: '#9aa0aa',
 } as const;
 
 type TokenKind = keyof typeof SYNTAX;
@@ -215,9 +215,9 @@ export function drawScreen(
   const extra = typed >= total ? Math.max(0, Math.min(state.extra, closing.length)) : 0;
 
   // Le cadre de l'éditeur : onglets en haut, barre d'état en bas.
-  c.fillStyle = '#1a1512';
+  c.fillStyle = '#1d1f23';
   c.fillRect(0, 0, w, h);
-  c.fillStyle = '#241d18';
+  c.fillStyle = '#25282e';
   c.fillRect(0, 0, w, HEADER);
   ['#c0574a', '#d9a441', '#7fa36b'].forEach((color, k) => {
     c.fillStyle = color;
@@ -229,20 +229,20 @@ export function drawScreen(
   c.textAlign = 'left';
   c.font = `500 32px ${fonts.mono}`;
   const tabWidth = c.measureText(screen.fileName).width + 76;
-  c.fillStyle = '#1a1512';
+  c.fillStyle = '#1d1f23';
   c.fillRect(180, 10, tabWidth, HEADER - 10);
-  c.fillStyle = '#f3e9d4';
+  c.fillStyle = '#e6e8ec';
   c.fillText(screen.fileName, 218, HEADER / 2 + 4);
-  c.fillStyle = '#f2a94e';
+  c.fillStyle = '#7aa2f7';
   c.fillRect(180, HEADER - 4, tabWidth, 4);
   c.font = `400 30px ${fonts.mono}`;
-  c.fillStyle = '#7d6c58';
+  c.fillStyle = '#6b717c';
   c.fillText(screen.otherFile, 180 + tabWidth + 40, HEADER / 2 + 4);
 
-  c.fillStyle = '#241d18';
+  c.fillStyle = '#25282e';
   c.fillRect(0, h - STATUS, w, STATUS);
   c.font = `500 28px ${fonts.mono}`;
-  c.fillStyle = '#a8977f';
+  c.fillStyle = '#8b9099';
   const line = Math.min(code.length, cursorLine(code, typed) + 1) + (extra > 0 ? 1 : 0);
   const { status } = screen;
   c.fillText(
@@ -270,7 +270,7 @@ export function drawScreen(
   let cursorY = baseline(0);
   for (let index = 0; index < code.length; index++) {
     const y = baseline(index);
-    c.fillStyle = '#5a4c3e';
+    c.fillStyle = '#4b505a';
     c.textAlign = 'right';
     c.font = `400 ${Math.round(fontSize * 0.78)}px ${fonts.mono}`;
     c.fillText(String(index + 1), left - fontSize * 0.7, y);
@@ -311,19 +311,19 @@ export function drawScreen(
   }
   if (extra > 0) {
     const y = baseline(code.length);
-    c.fillStyle = '#5a4c3e';
+    c.fillStyle = '#4b505a';
     c.textAlign = 'right';
     c.font = `400 ${Math.round(fontSize * 0.78)}px ${fonts.mono}`;
     c.fillText(String(code.length + 1), left - fontSize * 0.7, y);
     c.textAlign = 'left';
     c.font = `400 ${fontSize}px ${fonts.mono}`;
-    c.fillStyle = '#c9a46a';
+    c.fillStyle = '#8b9099';
     c.fillText(closing.slice(0, extra), left, y);
     cursorX = left + extra * charWidth;
     cursorY = y;
   }
   if (state.cursor) {
-    c.fillStyle = '#ffcf8a';
+    c.fillStyle = '#d4d7dd';
     c.fillRect(cursorX + 3, cursorY - fontSize * 0.86, charWidth * 0.62, fontSize * 1.06);
   }
 }

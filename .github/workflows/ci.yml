@@ -34,17 +34,17 @@ jobs:
           PRIVATE_TERMS: ${{ secrets.PRIVATE_TERMS }}
 
   e2e:
-    name: Tests de bout en bout (${{ matrix.projet }}, ${{ matrix.part }}/3)
+    name: Tests de bout en bout (${{ matrix.projet }}, ${{ matrix.part }}/5)
     runs-on: ubuntu-latest
     # La 3D tourne par SwiftShader, sur le processeur : un profil entier
-    # dépasse 30 min sur un exécuteur GitHub, il se découpe donc en trois
+    # dépasse 30 min sur un exécuteur GitHub, il se découpe donc en cinq
     # parts lancées en parallèle.
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         projet: [ordinateur, telephone]
-        part: [1, 2, 3]
+        part: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -54,7 +54,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       # WebGL par SwiftShader (arguments dans playwright.config.ts).
-      - run: npm run test:e2e -- --project=${{ matrix.projet }} --shard=${{ matrix.part }}/3
+      - run: npm run test:e2e -- --project=${{ matrix.projet }} --shard=${{ matrix.part }}/5
         env:
           E2E_PORT: 3100
           PRIVATE_TERMS: ${{ secrets.PRIVATE_TERMS }}

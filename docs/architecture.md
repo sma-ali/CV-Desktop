@@ -75,7 +75,7 @@ Deux autres règles ESLint protègent le navigateur : ni zod ni le module de con
 - Le HTML du serveur contient déjà le HUD, l'écran de chargement et le repli : la page s'affiche tout de suite, et un moteur de recherche lit le CV.
 - L'écran de chargement (`components/desk/intro/`) montre un fond noir, le nom et une barre qui avance au rythme du chargement réel (code de la scène, textures, shaders, première image : `core/loading.ts`), avec un rôle `progressbar` pour les lecteurs d'écran.
 - three.js n'est pas dans le JavaScript initial : la scène arrive dans son propre fichier (un test E2E le vérifie). L'horloge ne part qu'à la deuxième image, la première servant à compiler les shaders.
-- L'arrivée (`core/arrival.ts`, `core/drop.ts`) : dans la pénombre, les objets tombent un à un à leur place, la lampe s'allume en dernier, le code se tape à l'écran, la caméra monte. Elle finit toujours à `SETTLE` (10.4 s). Une visite automatique présente ensuite les objets du CV un à un, jusqu'au premier geste du visiteur.
+- L'arrivée (`core/arrival.ts`) : l'écran de chargement est le terminal de l'ordinateur du bureau (`components/desk/intro/terminal.ts`), qui construit le site au rythme du vrai chargement puis affiche « ready ». Il s'efface sur la dalle de l'écran, aux mêmes couleurs ; la caméra, collée à cette dalle, en sort et monte jusqu'au bureau, déjà rangé et éclairé. Elle finit toujours à `SETTLE` (4.6 s). Une visite automatique présente ensuite les objets du CV un à un, jusqu'au premier geste du visiteur.
 - Si la scène tarde (20 s de page inoccupée), la version express prend sa place.
 
 ### Physique

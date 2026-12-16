@@ -1,25 +1,25 @@
 /* L'écran de chargement du bureau : rendu par le serveur, il couvre tout le
-   bureau (scène et HUD) tant que la scène se prépare. Un écran noir, le nom,
-   et dessous l'ordinateur qui se tape tout seul (introArt.ts), la barre sous
-   l'ordinateur. Intro.tsx redessine le SVG quand il change. */
+   bureau (scène et HUD) tant que la scène se prépare. C'est le terminal de
+   l'ordinateur du bureau, plein écran, aux couleurs de l'éditeur affiché sur
+   la dalle (items/screen.ts) : quand il s'efface, la caméra est collée à
+   cette dalle et en sort. Intro.tsx réécrit les lignes quand elles changent. */
 
 .intro {
   position: fixed;
   inset: 0;
   z-index: 20;
-  display: grid;
-  place-items: center;
-  padding: max(24px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
-  background: #000;
-  color: var(--cream);
-  font-family: var(--mono);
+  background: #1a1512;
+  color: #e8d7b8;
+  /* La police de l'éditeur de l'écran 3D (core/fonts.ts), pas la police
+     pixel du bureau : le terminal se fond dans la dalle. */
+  font-family: var(--font-plex-mono), ui-monospace, Menlo, Consolas, monospace;
   transition:
     opacity 0.6s ease 0.9s,
     visibility 0s linear 1.5s;
 }
 
-/* La scène est prête : « ting ! » (0,9 s, TING_MS dans core/loading.ts),
-   puis tout s'efface. */
+/* La scène est prête : la ligne « ready » (READY_MS, 0,9 s, dans
+   core/loading.ts), puis le terminal s'efface sur l'écran du bureau. */
 .intro[data-done] {
   opacity: 0;
   visibility: hidden;
@@ -41,38 +41,46 @@
   }
 }
 
-.center {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-}
-
-.name {
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: 600;
-  font-variation-settings: 'opsz' 144;
-  font-size: clamp(1.75rem, 6vw, 2.5rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--pale);
-}
-
-/* Le dessin : large sur ordinateur, à la largeur de l'écran sur téléphone. */
 .stage {
-  width: min(460px, 88vw);
-  margin-top: 18px;
+  height: 100%;
+  overflow: hidden;
+  padding: max(28px, env(safe-area-inset-top)) clamp(16px, 6vw, 72px)
+    max(28px, env(safe-area-inset-bottom));
 }
 
-.art {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
+/* Les lignes, en haut comme dans un vrai terminal, à peu près à la taille
+   du code de la dalle quand la caméra la remplit. */
+.terminal {
+  max-width: 72rem;
+  font-size: clamp(0.9rem, 2.4vw, 1.5rem);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
-/* Mouvement réduit : le dessin reste immobile (Intro.tsx), seule la barre
-   avance, et l'écran part en simple fondu, sans « ting ». */
+.prompt {
+  color: #f2a94e;
+}
+
+.ok {
+  color: #b4c98f;
+}
+
+.badge {
+  padding: 0 0.4em;
+  color: #1a1512;
+  background: #f2a94e;
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  vertical-align: text-bottom;
+  background: #e8d7b8;
+}
+
+/* Mouvement réduit : pas de frappe (Intro.tsx), et l'écran part en simple fondu. */
 @media (prefers-reduced-motion: reduce) {
   .intro {
     transition:

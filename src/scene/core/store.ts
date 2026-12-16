@@ -146,6 +146,8 @@ export interface FrameState {
   ambient: number;
   /** La montée de caméra (0 à 1, 1 en mouvement réduit). */
   camera: number;
+  /** La caméra collée à l'écran au début de l'arrivée (1), puis sortie (0 ; 0 en mouvement réduit). */
+  screenExit: number;
   /** L'ambiance courante, interpolée pendant les transitions. */
   mood: MoodValues;
   /** La fenêtre est-elle en portrait (largeur / hauteur < 0.9) ? */
@@ -302,6 +304,7 @@ function initialFrame(mood: MoodId): FrameState {
     window: 0,
     ambient: 0,
     camera: 0,
+    screenExit: 1,
     mood: moodValues(mood),
     portrait: false,
     presentLevel: 0,

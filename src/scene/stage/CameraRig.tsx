@@ -13,6 +13,7 @@ import {
   fitRestView,
   type CameraPose,
   isPortrait,
+  screenFillPose,
   screenFocusPose,
   startView,
 } from './framing';
@@ -27,7 +28,8 @@ const MIN_FAR = 90;
 /** Le plan du fond, en multiple de la distance de la vue de repos (le mur reste dans le champ). */
 const FAR_PER_DISTANCE = 2.2;
 
-// La caméra : montée de l'arrivée (de START vers la vue de repos), cadrage
+// La caméra : arrivée (sortie de l'écran de l'ordinateur, puis montée de
+// START vers la vue de repos), cadrage
 // recalculé au redimensionnement (portrait sur téléphone), léger mouvement
 // qui suit le pointeur une fois posée, gros plan sur l'écran quand on le
 // présente. Le zoom du visiteur (gestures/zoomLevels.ts) rapproche la caméra du
@@ -51,6 +53,7 @@ export function CameraRig({ sharedRef }: { sharedRef: RefObject<StageShared> }) 
   const rest = useMemo(() => fitRestView(aspect, { width, height }), [aspect, width, height]);
   const screen = useMemo(() => screenFocusPose(portrait), [portrait]);
   const screenZoomed = useMemo(() => createPose(), []);
+  const screenFill = useMemo(() => createPose(), []);
   // Poses de travail, réutilisées à chaque image ; ready à false : la
   // prochaine pose est prise telle quelle, sans lissage.
   const rigRef = useRef<{ wanted: CameraPose; smoothed: CameraPose; ready: boolean } | null>(null);
@@ -91,6 +94,12 @@ export function CameraRig({ sharedRef }: { sharedRef: RefObject<StageShared> }) 
     pose.position.x += desk.x;
     pose.position.z += desk.z;
     zoomToward(pose, desk.zoom);
+
+    // Le début de l'arrivée : collée à l'écran, là où le terminal du
+    // chargement s'efface, la caméra en sort et rejoint la montée.
+    if (frame.screenExit > 0.001) {
+      blendPose(pose, screenFillPose(aspect, pose.fov, screenFill), frame.screenExit);
+    }
 
     // Gros plan sur l'écran, au zoom de l'objet tenu.
     const wantScreen = presented === 'monitor' ? 1 : 0;

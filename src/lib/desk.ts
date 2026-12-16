@@ -85,6 +85,7 @@ export interface DeskHudTexts {
     slow: string;
     steps: Record<LoadStep, string>;
     done: string;
+    ready: string;
   };
 }
 

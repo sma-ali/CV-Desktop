@@ -31,7 +31,6 @@ export interface MugPose {
   qz: number;
   qw: number;
   moved: boolean;
-  waiting: boolean;
   hidden: boolean;
 }
 
@@ -78,7 +77,7 @@ export function mugAxis({ qx, qy, qz, qw }: MugPose): [number, number, number] {
 export function updateSpill(state: SpillState, mug: MugPose, t: number, desk: DeskArea): void {
   const [ax, ay, az] = mugAxis(mug);
   if (!state.spilled) {
-    if (mug.waiting || mug.hidden || mug.y < FALLEN_Y || ay > SPILL.tipped) return;
+    if (mug.hidden || mug.y < FALLEN_Y || ay > SPILL.tipped) return;
     const x = mug.x + ax * SPILL.reach;
     const z = mug.z + az * SPILL.reach;
     // Hors du plateau, le café tombe par terre : pas de flaque.

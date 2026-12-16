@@ -32,8 +32,7 @@ const D = CARD_SIZE.d;
  */
 function CardPile() {
   const store = useSceneStoreApi();
-  // Toujours visible : la pile est déjà posée quand la carte tombe dessus.
-  const ref = useBodyPose('card', false);
+  const ref = useBodyPose('card');
 
   // Prendre la pile, c'est prendre la carte, sauf quand elle est tenue.
   const onPointerDown = useCallback(

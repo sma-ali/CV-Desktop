@@ -51,7 +51,7 @@ export function ClockDriver({ onReady }: { onReady?: () => void }) {
     // La première image compile les shaders et envoie les textures : sur une
     // machine lente, cela prend des secondes. L'horloge ne part qu'à l'image
     // suivante, sinon le visiteur manquerait le début de l'arrivée.
-    // Elle attend aussi le « ting » de l'écran de chargement (clockHold).
+    // Elle attend aussi la fin du terminal de chargement (clockHold).
     if (frames.current >= READY_AFTER_FRAMES - 1) {
       const now = performance.now();
       if (startAfter.current === null) {

@@ -218,7 +218,6 @@ export function DeskShell({ hud, scene, lifeSigns, fontClassName, children }: De
         <Grain className={styles.grain} />
         <Hud texts={hud} loading={status === 'loading'} />
         <Intro
-          name={hud.name}
           texts={hud.intro}
           state={status === 'ready' ? 'ready' : fallback ? 'fallback' : 'loading'}
         />

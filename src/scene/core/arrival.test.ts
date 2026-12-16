@@ -7,6 +7,7 @@ import {
   hudFlags,
   keyboardLedLevel,
   lampLevel,
+  screenExitLevel,
   screenLevel,
   typedChars,
   windowLevel,
@@ -15,29 +16,28 @@ import { ARRIVAL, SETTLE } from './constants';
 
 describe("l'arrivée", () => {
   it('passe par ses phases dans l’ordre', () => {
-    expect([0, ARRIVAL.lampOn + 0.1, ARRIVAL.screenOn + 0.1, 7, SETTLE].map(arrivalPhase)).toEqual([
-      'dark',
-      'lamp',
+    expect([0, ARRIVAL.exitStart, ARRIVAL.exitEnd, SETTLE].map(arrivalPhase)).toEqual([
       'screen',
-      'window',
+      'rising',
+      'rising',
       'settled',
     ]);
   });
 
-  it('allume la lampe avec deux scintillements', () => {
-    const at = ARRIVAL.lampOn;
-    expect(lampLevel(at - 0.01)).toBe(0);
-    expect(lampLevel(at + 0.03)).toBe(1);
-    expect(lampLevel(at + 0.1)).toBe(0.15);
-    expect(lampLevel(at + 0.15)).toBe(1.1);
-    expect(lampLevel(at + 0.25)).toBe(0.45);
-    expect(lampLevel(at + 1)).toBe(1);
+  it('trouve la lampe déjà allumée, et la rallume avec deux scintillements', () => {
+    expect(lampLevel(0)).toBe(1);
+    const at = 5;
+    expect(lampLevel(at - 0.01, at)).toBe(0);
+    expect(lampLevel(at + 0.03, at)).toBe(1);
+    expect(lampLevel(at + 0.1, at)).toBe(0.15);
+    expect(lampLevel(at + 0.15, at)).toBe(1.1);
+    expect(lampLevel(at + 0.25, at)).toBe(0.45);
+    expect(lampLevel(at + 1, at)).toBe(1);
     expect(lampLevel(5, at, false)).toBe(0);
   });
 
-  it("réveille l'écran, la LED du clavier puis tape le code", () => {
-    expect(screenLevel(ARRIVAL.screenOn - 0.1)).toBe(0);
-    expect(screenLevel(ARRIVAL.screenFull)).toBe(1);
+  it("trouve l'écran allumé, puis tape le code quand le terminal s'efface", () => {
+    expect(screenLevel(0)).toBe(1);
     expect(keyboardLedLevel(ARRIVAL.keyboardLedOn)).toBe(0);
     expect(keyboardLedLevel(ARRIVAL.keyboardLedFull)).toBe(1);
     expect(typedChars(ARRIVAL.typingStart)).toBe(0);
@@ -58,7 +58,12 @@ describe("l'arrivée", () => {
     expect(deckLedOn(ARRIVAL.deckLedsStart, 1)).toBe(false);
   });
 
-  it('laisse entrer la fenêtre et monte la caméra', () => {
+  it('sort de l’écran, puis monte la caméra jusqu’au repos', () => {
+    expect(screenExitLevel(0)).toBe(1);
+    expect(screenExitLevel(ARRIVAL.exitStart)).toBe(1);
+    expect(screenExitLevel((ARRIVAL.exitStart + ARRIVAL.exitEnd) / 2)).toBeCloseTo(0.5);
+    expect(screenExitLevel(ARRIVAL.exitEnd)).toBe(0);
+    expect(ARRIVAL.exitEnd).toBeLessThan(SETTLE);
     expect(windowLevel(ARRIVAL.windowStart)).toBe(0);
     expect(windowLevel(ARRIVAL.windowEnd)).toBe(1);
     expect(cameraProgress(0)).toBe(0);
@@ -74,6 +79,8 @@ describe("l'arrivée", () => {
       hint: false,
     });
     expect(hudFlags(ARRIVAL.cartonIn).carton).toBe(true);
+    // Le carton part avant que le nom revienne en haut à gauche.
+    expect(ARRIVAL.cartonOut).toBeLessThanOrEqual(ARRIVAL.brandIn);
     expect(hudFlags(SETTLE)).toEqual({
       carton: false,
       brand: true,

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { cameraProgress } from '../core/arrival';
 import { bodyObb, FOOTPRINT_IDS, homePlace } from '../core/bodies';
 import { decorExtentPortrait } from '../decor/obstacles';
-import { ARRIVAL, SETTLE } from '../core/constants';
+import { ARRIVAL, MONITOR, SETTLE } from '../core/constants';
 import { HELD, PORTRAIT_HUD, REST, REST_FIT, START_L, START_P, type View } from '../core/views';
 import {
   arrivalPose,
@@ -22,6 +22,7 @@ import {
   projectedBounds,
   restLimits,
   restPoints,
+  screenFillPose,
   screenFocusPose,
   screenShare,
   startView,
@@ -327,5 +328,24 @@ describe('le gros plan sur l’écran', () => {
     ]);
     expect(focusPoint(false, true)[1]).toBeGreaterThan(0.6);
     expect(focusPoint(true, false)[0]).toBeLessThan(0.5);
+  });
+});
+
+describe('le départ de l’arrivée, collé à l’écran', () => {
+  it('remplit la fenêtre avec la dalle, en paysage comme en portrait', () => {
+    for (const [aspect, fov] of [
+      [16 / 9, START_L.fov],
+      [390 / 844, START_P.fov],
+    ] as const) {
+      const pose = screenFillPose(aspect, fov);
+      const dist = pose.position.distanceTo(pose.target);
+      const height = 2 * dist * Math.tan((fov * Math.PI) / 360);
+      expect(height).toBeLessThan(MONITOR.screen.height);
+      expect(height * aspect).toBeLessThan(MONITOR.screen.width);
+      // Face à la dalle, au centre, et devant elle.
+      expect(pose.target.x).toBeCloseTo(MONITOR.position[0]);
+      expect(pose.position.x).toBeCloseTo(MONITOR.position[0]);
+      expect(pose.position.z).toBeGreaterThan(MONITOR.position[2]);
+    }
   });
 });

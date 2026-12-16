@@ -62,8 +62,8 @@ test.describe('le désordre et le rangement', () => {
     // Sous &fige, le rangement se fait d'un coup.
     await expectTidy(page);
     await expect(status(page)).toHaveText('Bureau rangé.');
-    await expect(tidyButton(page)).toHaveAttribute('data-tidy', 'done');
-    // Puis le bouton s'en va.
+    // Le bouton passe un instant en « done », trop bref pour être lu à coup
+    // sûr sur un exécuteur lent : on vérifie l'annonce ci-dessus, puis qu'il s'en va.
     await expect(tidyButton(page)).toHaveCount(0, { timeout: 10_000 });
     await expect(page.locator('canvas')).toHaveAttribute('data-penetration', /^\d/);
   });

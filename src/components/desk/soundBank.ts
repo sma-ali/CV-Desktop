@@ -1,7 +1,8 @@
 import type { SoundCue } from '@/scene/core/sound';
 
-// Les sons du bureau : de vraies prises, libres de droits (CC0, packs de
-// Kenney ; provenance dans docs/sons.md), en MP3 dans public/sons. Chaque
+// Les sons du bureau : de vraies prises libres de droits (CC0, packs de
+// Kenney), et le café renversé généré par ElevenLabs (provenance dans
+// docs/sons.md), en MP3 dans public/sons. Chaque
 // geste a quelques variantes, tirées au hasard et jouées à une hauteur
 // légèrement différente, pour qu'un même son ne se répète jamais tout à fait.
 // Données et choix purs, sans WebAudio : sound.ts les joue.
@@ -32,7 +33,7 @@ const BANKS: Record<Exclude<SoundCue, 'thud'>, Bank> = {
   slide: { files: many('slide', 4), gain: 0.35 },
   switch: { files: many('switch', 2), gain: 0.6 },
   tick: { files: many('tick', 2), gain: 0.3 },
-  splash: { files: many('splash', 3), gain: 0.7 },
+  splash: { files: many('splash', 2), gain: 0.7 },
 };
 
 /** Tous les fichiers à charger, sans doublon. */
